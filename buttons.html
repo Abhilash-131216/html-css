@@ -1,0 +1,119 @@
+<style>
+  .button-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .button-row button {
+    box-shadow: 0 3px 6px rgb(0 0 0 / 18%);
+    transition: box-shadow 160ms ease, transform 160ms ease;
+  }
+
+  .button-row button:hover {
+    box-shadow: 0 6px 12px rgb(0 0 0 / 22%);
+    transform: translateY(-2px);
+  }
+
+  .button-row button:active {
+    box-shadow: 0 1px 3px rgb(0 0 0 / 20%);
+    transform: translateY(1px);
+  }
+
+  .button-row button:focus-visible {
+    outline: 3px solid #1a73e8;
+    outline-offset: 3px;
+  }
+
+  .subscribe-button,
+  .join-button,
+  .like-button,
+  .share-button,
+  .save-button,
+  .download-button,
+  .clip-button,
+  .thanks-button,
+  .more-button {
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .subscribe-button {
+    background-color: #cc0000;
+    color: white;
+    border: none;
+    border-radius: 2px;
+    padding: 10px 16px;
+  }
+
+  .subscribe-button:hover {
+    background-color: #e60202;
+  }
+
+  .join-button {
+    background-color: white;
+    color: #065fd4;
+    border: 1px solid #065fd4;
+    border-radius: 2px;
+    padding: 9px 16px;
+  }
+
+  .join-button:hover {
+    background-color: #e8f0fe;
+  }
+
+  .notification-button {
+    background-color: #f2f2f2;
+    color: #333;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .notification-button:hover {
+    background-color: #e5e5e5;
+  }
+
+  .like-button,
+  .share-button,
+  .save-button,
+  .download-button,
+  .clip-button,
+  .thanks-button,
+  .more-button {
+    background-color: #f2f2f2;
+    color: #0f0f0f;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 16px;
+  }
+
+  .like-button:hover,
+  .share-button:hover,
+  .save-button:hover,
+  .download-button:hover,
+  .clip-button:hover,
+  .thanks-button:hover,
+  .more-button:hover {
+    background-color: #e5e5e5;
+  }
+</style>
+
+<div class="button-row">
+  <button class="subscribe-button" type="button">SUBSCRIBE</button>
+  <button class="join-button" type="button">JOIN</button>
+  <button class="notification-button" type="button" aria-label="Notifications" title="Notifications">&#128276;</button>
+  <button class="like-button" type="button">&#128077; LIKE</button>
+  <button class="share-button" type="button">SHARE</button>
+  <button class="save-button" type="button">&#128278; SAVE</button>
+  <button class="download-button" type="button">&#8595; DOWNLOAD</button>
+  <button class="clip-button" type="button">&#9986; CLIP</button>
+  <button class="thanks-button" type="button">&#9829; THANKS</button>
+  <button class="more-button" type="button" aria-label="More options">&#8942; MORE</button>
+</div>
+

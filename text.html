@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sudeep (@SudeepTech)</title>
+    <link rel="stylesheet" href="text.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo" onclick="showTab('home')">
+        <span class="logo-badge">&#9654;</span>
+        <span>Sudeep</span>
+      </div>
+      <input id="search" class="search" type="search" placeholder="Search..." />
+    </header>
+
+    <main class="page">
+      <img class="banner" src="assets/channel-banner.jpg" alt="Sudeep channel banner" />
+
+      <div class="profile">
+        <div class="profile-left">
+          <img class="avatar" src="assets/avatar.jpg" alt="Sudeep" />
+          <div>
+            <h1 class="channel-title">Sudeep</h1>
+            <p class="meta" id="stats">@SudeepTech &middot; 248K subscribers &middot; 5 videos</p>
+            <p class="meta">Talking about new technology, AI synergy, and robotics.</p>
+          </div>
+        </div>
+        <button id="subBtn" class="btn" onclick="toggleSub()">Subscribe</button>
+      </div>
+
+      <nav class="tabs">
+        <button class="tab active" onclick="showTab('home', this)">Home</button>
+        <button class="tab" onclick="showTab('videos', this)">Videos</button>
+        <button class="tab" onclick="showTab('shorts', this)">Shorts</button>
+        <button class="tab" onclick="showTab('community', this)">Community</button>
+        <button class="tab" onclick="showTab('about', this)">About</button>
+      </nav>
+
+      <section id="home" class="tab-panel active">
+        <div class="spotlight">
+          <div class="thumb-box spotlight-thumb-box" onclick="playVideo(0)">
+            <img class="thumb" src="assets/ai-synergy-thumb.jpg" alt="AI Synergy Technology" />
+            <span class="time">14:28</span>
+          </div>
+          <div>
+            <h2 class="spotlight-title">AI Synergy Technology</h2>
+            <p class="meta">1M views &middot; 2 days ago</p>
+            <p class="meta">Talking about new technology</p>
+            <button class="btn btn-red" onclick="playVideo(0)">Watch Video</button>
+          </div>
+        </div>
+        <div class="grid" id="homeGrid"></div>
+      </section>
+
+      <section id="videos" class="tab-panel">
+        <div class="grid" id="videosGrid"></div>
+      </section>
+
+      <section id="shorts" class="tab-panel">
+        <div class="shorts-grid" id="shortsGrid"></div>
+      </section>
+
+      <section id="community" class="tab-panel">
+        <div class="poll">
+          <strong>Which deep dive should we film next?</strong>
+          <button class="poll-btn" onclick="vote(this)">Custom AI Silicon</button>
+          <button class="poll-btn" onclick="vote(this)">Robotic Arm Demo</button>
+          <button class="poll-btn" onclick="vote(this)">Server Liquid Cooling</button>
+        </div>
+      </section>
+
+      <section id="about" class="tab-panel">
+        <h2>About Sudeep</h2>
+        <p class="meta">Exploring AI synergy, silicon architecture, and robotics.</p>
+        <p class="meta">Joined Mar 14, 2023 &middot; 3,637,000 views</p>
+      </section>
+    </main>
+
+    <div id="modal" class="modal">
+      <div class="modal-card">
+        <div class="modal-thumb-wrap">
+          <img id="mThumb" class="thumb modal-thumb" src="" alt="" />
+          <button class="modal-close" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <h2 id="mTitle" class="modal-title"></h2>
+          <p id="mMeta" class="meta"></p>
+          <button id="likeBtn" class="btn modal-like" onclick="toggleLike()">Like</button>
+          <form class="comment-row" onsubmit="addComment(event)">
+            <input id="cInput" type="text" placeholder="Add a comment..." />
+            <button type="submit" class="btn">Post</button>
+          </form>
+          <div id="cList" class="meta comment-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const videos = [
+        { title: 'AI Synergy Technology', meta: '1M views · 2 days ago', time: '14:28', thumb: 'assets/ai-synergy-thumb.jpg' },
+        { title: 'Edge AI Compute Modules', meta: '780K views · 5 days ago', time: '12:15', thumb: 'assets/edge-ai-thumb.jpg' },
+        { title: 'Inside Silicon Wafers', meta: '640K views · 1 week ago', time: '11:04', thumb: 'assets/silicon-wafer-thumb.jpg' },
+        { title: 'Server Liquid Cooling', meta: '510K views · 2 weeks ago', time: '16:32', thumb: 'assets/liquid-cooling-thumb.jpg' },
+        { title: 'Precision Robotics 2026', meta: '412K views · 3 weeks ago', time: '18:45', thumb: 'assets/robotics-thumb.jpg' }
+      ];
+
+      function draw(id, list) {
+        document.getElementById(id).innerHTML = list.map((v, i) => `
+          <div class="card" onclick="playVideo(${i})">
+            <div class="thumb-box">
+              <img class="thumb" src="${v.thumb}" alt="${v.title}" />
+              <span class="time">${v.time}</span>
+            </div>
+            <div class="info">
+              <img class="mini-avatar" src="assets/avatar.jpg" alt="Sudeep" />
+              <div>
+                <p class="title">${v.title}</p>
+                <p class="meta">Sudeep &middot; ${v.meta}</p>
+              </div>
+            </div>
+          </div>`).join('');
+      }
+
+      document.getElementById('shortsGrid').innerHTML = videos.slice(0, 4).map((v, i) => `
+        <div class="card" onclick="playVideo(${i})">
+          <div class="thumb-box">
+            <img class="short-thumb" src="${v.thumb}" alt="${v.title}" />
+            <span class="time">0:52</span>
+          </div>
+          <p class="title">${v.title}</p>
+        </div>`).join('');
+
+      draw('homeGrid', videos);
+      draw('videosGrid', videos);
+
+      function showTab(name, btn) {
+        ['home', 'videos', 'shorts', 'community', 'about'].forEach((t) => {
+          document.getElementById(t).classList.toggle('active', t === name);
+        });
+        document.querySelectorAll('.tab').forEach((b) => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+      }
+
+      function toggleSub() {
+        const btn = document.getElementById('subBtn');
+        const sub = btn.classList.toggle('active-sub');
+        btn.textContent = sub ? 'Subscribed' : 'Subscribe';
+        document.getElementById('stats').textContent = sub
+          ? '@SudeepTech · 248,001 subscribers · 5 videos'
+          : '@SudeepTech · 248K subscribers · 5 videos';
+      }
+
+      function vote(btn) {
+        document.querySelectorAll('.poll-btn').forEach((b) => b.classList.remove('voted'));
+        btn.classList.add('voted');
+      }
+
+      function playVideo(i) {
+        const v = videos[i];
+        document.getElementById('mThumb').src = v.thumb;
+        document.getElementById('mTitle').textContent = v.title;
+        document.getElementById('mMeta').textContent = 'Sudeep · ' + v.meta;
+        document.getElementById('modal').classList.add('open');
+      }
+
+      function closeModal() {
+        document.getElementById('modal').classList.remove('open');
+      }
+
+      function toggleLike() {
+        const b = document.getElementById('likeBtn');
+        b.textContent = b.textContent === 'Like' ? 'Liked' : 'Like';
+      }
+
+      function addComment(e) {
+        e.preventDefault();
+        const input = document.getElementById('cInput');
+        if (!input.value.trim()) return;
+        const p = document.createElement('p');
+        p.textContent = 'You: ' + input.value;
+        document.getElementById('cList').prepend(p);
+        input.value = '';
+      }
+
+      document.getElementById('search').addEventListener('input', (e) => {
+        const q = e.target.value.toLowerCase();
+        showTab('videos', document.querySelectorAll('.tab')[1]);
+        draw('videosGrid', videos.filter((v) => v.title.toLowerCase().includes(q)));
+      });
+    </script>
+  </body>
+</html>
